@@ -20,7 +20,6 @@ public class trainConsist {
 
     public static void main(String[] args) {
 
-        // Step 1: Create list of passenger bogies
         List<PassengerBogie> bogies = new ArrayList<>();
 
         bogies.add(new PassengerBogie("Sleeper", 72));
@@ -31,12 +30,10 @@ public class trainConsist {
         System.out.println("All Passenger Bogies:");
         bogies.forEach(System.out::println);
 
-        // Step 2: Convert to stream + apply filter
         List<PassengerBogie> filteredBogies = bogies.stream()
                 .filter(b -> b.capacity > 50)   // condition
                 .collect(Collectors.toList());
 
-        // Step 3: Display filtered result
         System.out.println("\nFiltered Bogies (Capacity > 50):");
         filteredBogies.forEach(System.out::println);
 
